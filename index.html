@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loggro Contigo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--green:#149E71;
+--blue:#3FA3DA;
+--purple:#632B7F;
+--deep:#064F8F;
+--bg:#f7fbfb;
+--text:#16344d;
+--muted:#6e7a88;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Montserrat,sans-serif;
+background:var(--bg);
+color:var(--text);
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:0 28px;
+}
+
+.header{
+background:white;
+position:sticky;
+top:0;
+z-index:100;
+border-bottom:1px solid #e7edf3;
+}
+
+.nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 0;
+}
+
+.logo{
+font-size:30px;
+font-weight:800;
+color:var(--deep);
+}
+
+.logo span{color:var(--green)}
+
+nav{
+display:flex;
+gap:28px;
+align-items:center;
+}
+
+nav a{
+text-decoration:none;
+font-weight:600;
+color:var(--text);
+}
+
+.btn{
+border:none;
+padding:15px 26px;
+border-radius:14px;
+cursor:pointer;
+font-weight:700;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+.primary{
+background:var(--green);
+color:white;
+}
+
+.secondary{
+background:white;
+border:2px solid #dbe4ec;
+color:var(--deep);
+}
+
+.hero{
+padding:90px 0;
+background:linear-gradient(180deg,#fff,#eef8f4);
+}
+
+.hero-grid{
+display:grid;
+grid-template-columns:1.1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.tag{
+display:inline-block;
+background:#dff5ea;
+color:var(--green);
+padding:12px 18px;
+border-radius:50px;
+font-weight:700;
+margin-bottom:24px;
+}
+
+h1{
+font-size:70px;
+line-height:1.05;
+margin-bottom:22px;
+}
+
+.hero p{
+font-size:22px;
+color:var(--muted);
+margin-bottom:35px;
+}
+
+.hero-buttons{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.hero-visual{
+height:500px;
+border-radius:36px;
+background:linear-gradient(135deg,#dff4ec,#edf3ff,#f5effd);
+position:relative;
+overflow:hidden;
+}
+
+.shape{
+position:absolute;
+border-radius:50%;
+opacity:.7;
+}
+
+.one{
+width:260px;height:260px;
+background:#cceee1;
+right:70px;
+top:50px;
+}
+
+.two{
+width:180px;height:180px;
+background:#dfe8ff;
+left:60px;
+bottom:80px;
+}
+
+.three{
+width:120px;height:120px;
+background:#f1e4fc;
+right:200px;
+bottom:60px;
+}
+
+.people{
+position:absolute;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:90px;
+}
+
+section{
+padding:90px 0;
+}
+
+.section-title{
+text-align:center;
+font-size:48px;
+margin-bottom:16px;
+}
+
+.section-sub{
+text-align:center;
+color:var(--muted);
+margin-bottom:50px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+.card{
+background:white;
+padding:38px;
+border-radius:28px;
+box-shadow:0 12px 35px rgba(0,0,0,.05);
+cursor:pointer;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.green{border-top:8px solid var(--green)}
+.blue{border-top:8px solid var(--blue)}
+.purple{border-top:8px solid var(--purple)}
+
+.icon{
+font-size:42px;
+margin-bottom:20px;
+}
+
+.card h3{
+font-size:30px;
+margin-bottom:14px;
+}
+
+.card p{
+color:var(--muted);
+line-height:1.7;
+margin-bottom:25px;
+}
+
+.steps{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:24px;
+margin-top:45px;
+}
+
+.step{
+background:white;
+padding:30px;
+border-radius:22px;
+text-align:center;
+box-shadow:0 8px 28px rgba(0,0,0,.04);
+}
+
+.number{
+width:70px;
+height:70px;
+border-radius:50%;
+margin:auto auto 18px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,var(--green),var(--blue));
+color:white;
+font-size:26px;
+font-weight:800;
+}
+
+.trust{
+margin-top:70px;
+padding:55px;
+border-radius:30px;
+background:linear-gradient(135deg,#e7f7ef,#eef3ff,#f4ebfd);
+display:flex;
+gap:30px;
+align-items:center;
+}
+
+.trust-icon{
+font-size:70px;
+}
+
+.faq{
+max-width:950px;
+margin:auto;
+}
+
+.accordion-item{
+background:white;
+margin-bottom:18px;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 6px 20px rgba(0,0,0,.03);
+}
+
+.accordion-btn{
+width:100%;
+padding:24px;
+border:none;
+background:none;
+display:flex;
+justify-content:space-between;
+font-size:22px;
+font-weight:700;
+cursor:pointer;
+}
+
+.accordion-content{
+display:none;
+padding:0 24px 24px;
+color:var(--muted);
+}
+
+.accordion-item.active .accordion-content{
+display:block;
+}
+
+footer{
+margin-top:70px;
+padding:70px 0;
+background:linear-gradient(135deg,var(--green),var(--deep));
+color:white;
+}
+
+.footer-content{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.footer-content h3{
+font-size:40px;
+margin-bottom:12px;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.55);
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:999;
+}
+
+.modal-card{
+background:white;
+max-width:620px;
+width:100%;
+padding:40px;
+border-radius:28px;
+position:relative;
+}
+
+.close{
+position:absolute;
+top:20px;
+right:28px;
+font-size:34px;
+cursor:pointer;
+}
+
+.slots{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+margin:30px 0;
+}
+
+.slot{
+padding:16px;
+border:2px solid #dfe7ef;
+background:white;
+border-radius:14px;
+cursor:pointer;
+}
+
+.slot:hover{
+border-color:var(--green);
+}
+
+.full{
+width:100%;
+}
+
+@media(max-width:980px){
+
+.hero-grid,.cards,.steps,.footer-content{
+display:grid;
+grid-template-columns:1fr;
+}
+
+nav a{
+display:none;
+}
+
+h1{
+font-size:52px;
+}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="container nav">
+<div class="logo">
+LOGGRO <span>CONTIGO</span>
+</div>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#rutas">Rutas</a>
+<a href="#faq">FAQ</a>
+
+<button class="btn primary"
+onclick="openModal('Orientación')">
+Necesito orientación
+</button>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="inicio">
+<div class="container hero-grid">
+
+<div>
+<span class="tag">Bienestar y acompañamiento</span>
+
+<h1>
+Siempre hay un espacio para conversar
+</h1>
+
+<p>
+Agenda un espacio seguro de conversación,
+orientación y acompañamiento.
+</p>
+
+<div class="hero-buttons">
+<button class="btn primary"
+onclick="scrollRutas()">
+Agenda tu espacio
+</button>
+
+<button class="btn secondary"
+onclick="scrollRutas()">
+Conoce las rutas
+</button>
+</div>
+</div>
+
+<div class="hero-visual">
+<div class="shape one"></div>
+<div class="shape two"></div>
+<div class="shape three"></div>
+
+<div class="people">
+💚💬💙
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="rutas">
+<div class="container">
+
+<h2 class="section-title">
+Elige tu ruta de acompañamiento
+</h2>
+
+<p class="section-sub">
+Selecciona el espacio que hoy puede apoyarte.
+</p>
+
+<div class="cards">
+
+<div class="card green"
+onclick="openModal('COPASST')">
+<div class="icon">💚</div>
+<h3>Conecta con COPASST</h3>
+<p>Bienestar, seguridad y orientación.</p>
+<button class="btn primary">
+Agendar
+</button>
+</div>
+
+<div class="card blue"
+onclick="openModal('COCOLA')">
+<div class="icon">💙</div>
+<h3>Conversa con COCOLA</h3>
+<p>Escucha y convivencia laboral.</p>
+<button class="btn primary">
+Agendar
+</button>
+</div>
+
+<div class="card purple"
+onclick="openModal('Talento Humano')">
+<div class="icon">💜</div>
+<h3>Talento Humano</h3>
+<p>Apoyo y acompañamiento humano.</p>
+<button class="btn primary">
+Agendar
+</button>
+</div>
+
+</div>
+
+<div class="steps">
+<div class="step">
+<div class="number">1</div>
+<h4>Elige ruta</h4>
+</div>
+
+<div class="step">
+<div class="number">2</div>
+<h4>Agenda</h4>
+</div>
+
+<div class="step">
+<div class="number">3</div>
+<h4>Teams</h4>
+</div>
+
+<div class="step">
+<div class="number">4</div>
+<h4>Conversemos</h4>
+</div>
+</div>
+
+<div class="trust">
+<div class="trust-icon">🔒</div>
+<div>
+<h3>Espacio de confianza y confidencialidad</h3>
+<p>Diseñado desde la escucha y el cuidado.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="faq">
+<div class="container faq">
+
+<h2 class="section-title">
+Preguntas frecuentes
+</h2>
+
+<div class="accordion-item">
+<button class="accordion-btn">
+¿Las conversaciones son confidenciales?
+<span>+</span>
+</button>
+<div class="accordion-content">
+Sí. Son espacios de escucha y respeto.
+</div>
+</div>
+
+<div class="accordion-item">
+<button class="accordion-btn">
+¿Puedo reagendar?
+<span>+</span>
+</button>
+<div class="accordion-content">
+Sí, puedes mover tu espacio.
+</div>
+</div>
+
+<div class="accordion-item">
+<button class="accordion-btn">
+¿Cómo ingreso a Teams?
+<span>+</span>
+</button>
+<div class="accordion-content">
+Recibirás una invitación automáticamente.
+</div>
+</div>
+
+</div>
+</section>
+
+<footer>
+<div class="container footer-content">
+<div>
+<h3>Hablar también es bienestar</h3>
+<p>Siempre hay un espacio para conversar.</p>
+</div>
+
+<button class="btn secondary"
+onclick="openModal('Orientación')">
+Necesito orientación
+</button>
+
+</div>
+</footer>
+
+<div class="modal" id="bookingModal">
+<div class="modal-card">
+
+<span class="close"
+onclick="closeModal()">
+×
+</span>
+
+<h3 id="modalTitle">
+Agenda tu espacio
+</h3>
+
+<p>Selecciona un horario:</p>
+
+<div class="slots">
+<button class="slot">Lunes 10:00</button>
+<button class="slot">Martes 2:00</button>
+<button class="slot">Miércoles 11:00</button>
+<button class="slot">Jueves 4:00</button>
+</div>
+
+<button class="btn primary full"
+onclick="confirmBooking()">
+Confirmar cita
+</button>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
